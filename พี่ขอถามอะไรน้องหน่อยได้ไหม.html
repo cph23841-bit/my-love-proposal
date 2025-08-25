@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>เป็นแฟนกับพี่ได้ไหม? 💘</title>
+    <style>
+      :root {
+        --pink: #ff7eb9;
+        --hot: #ff3d6e;
+        --bg1: #ffeef5;
+        --bg2: #ffd6e8;
+        --text: #3a2a2a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(
+            1000px 700px at 20% 20%,
+            #fff5f8,
+            transparent
+          ),
+          radial-gradient(1000px 700px at 80% 80%, #ffe3ee, transparent),
+          linear-gradient(135deg, #fff0f6, #ffd9ea 60%, #ffc0dd);
+        background-size: 200% 200%;
+        animation: bgMove 18s ease-in-out infinite;
+        font-family: "Prompt", system-ui, -apple-system, "Segoe UI", Tahoma,
+          sans-serif;
+      }
+      @keyframes bgMove {
+        0% {
+          background-position: 0% 0%;
+        }
+        50% {
+          background-position: 100% 100%;
+        }
+        100% {
+          background-position: 0% 0%;
+        }
+      }
+
+      .card {
+        position: relative;
+        width: min(680px, 92vw);
+        padding: 28px 22px 26px;
+        text-align: center;
+        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 255, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 28px;
+        box-shadow: 0 20px 40px rgba(255, 64, 129, 0.18),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+      }
+
+      .preline {
+        font-size: clamp(16px, 2.6vw, 20px);
+        opacity: 0.85;
+        margin: 0 0 8px;
+      }
+      h1 {
+        margin: 6px 0 2px;
+        font-size: clamp(28px, 6vw, 44px);
+        letter-spacing: 0.5px;
+      }
+      .type {
+        min-height: 24px;
+        font-size: clamp(14px, 2.8vw, 18px);
+        opacity: 0.85;
+        margin: 6px 0 14px;
+      }
+
+      .face {
+        font-size: 44px;
+        line-height: 1;
+        margin-top: 6px;
+        transition: transform 0.2s ease;
+      }
+
+      .btns {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+      button {
+        appearance: none;
+        border: none;
+        cursor: pointer;
+        padding: 12px 18px;
+        border-radius: 16px;
+        font-size: clamp(16px, 3.6vw, 18px);
+        transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s;
+      }
+      .yes {
+        background: linear-gradient(135deg, var(--pink), var(--hot));
+        color: #fff;
+        box-shadow: 0 10px 20px rgba(255, 61, 110, 0.35);
+      }
+      .yes:hover {
+        transform: translateY(-2px) scale(1.03);
+      }
+      .no {
+        background: #efefef;
+        color: #444;
+        border: 1px solid #e6e6e6;
+      }
+
+      .msg {
+        margin-top: 18px;
+        font-size: clamp(16px, 3.4vw, 20px);
+        display: none;
+      }
+
+      /* effects */
+      .shake {
+        animation: shake 0.4s;
+      }
+      @keyframes shake {
+        0% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-10px);
+        }
+        50% {
+          transform: translateX(10px);
+        }
+        75% {
+          transform: translateX(-8px);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      /* Falling items */
+      .fall {
+        position: fixed;
+        top: -40px;
+        pointer-events: none;
+        will-change: transform, opacity;
+      }
+      .heart {
+        font-size: 22px;
+        text-shadow: 0 4px 10px rgba(255, 61, 110, 0.25);
+      }
+      .petal {
+        width: 14px;
+        height: 18px;
+        background: linear-gradient(180deg, #ff9ac1, #ff5f93);
+        border-radius: 12px 12px 2px 12px;
+        transform: rotate(30deg);
+      }
+      @keyframes drop {
+        to {
+          transform: translate3d(var(--x, 0), 105vh, 0) rotate(var(--r, 0deg));
+          opacity: 0;
+        }
+      }
+
+      /* Overlay on YES */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        display: none;
+        place-items: center;
+        background: rgba(255, 240, 245, 0.6);
+      }
+      .overlay.show {
+        display: grid;
+      }
+      .modal {
+        background: white;
+        border-radius: 28px;
+        padding: 28px 24px;
+        width: min(640px, 92vw);
+        text-align: center;
+        box-shadow: 0 24px 60px rgba(255, 0, 90, 0.28);
+      }
+      .modal h2 {
+        font-size: clamp(26px, 6vw, 40px);
+        margin: 0 0 8px;
+      }
+      .modal p {
+        font-size: clamp(16px, 3.2vw, 18px);
+        margin: 6px 0 0;
+      }
+      .pulse {
+        animation: pulse 1s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.08);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* Floating sparkles */
+      .spark {
+        position: fixed;
+        width: 6px;
+        height: 6px;
+        background: #fff;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #fff, 0 0 20px #fff;
+        opacity: 0.9;
+        top: -10px;
+      }
+
+      /* helper */
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <audio id="song" src="romance.mp3" preload="auto" class="hidden"></audio>
+
+    <main class="card" id="card">
+      <p class="preline">มีเรื่องอยากบอกกับเธอคนพิเศษ…</p>
+      <h1>เป็นแฟนกับพี่ได้ไหม? 💖</h1>
+      <div class="type" id="type"></div>
+      <div class="face" id="face">😊</div>
+      <div class="btns">
+        <button class="yes" id="yes">รักพี่ & เป็นแฟนกันเลย</button>
+        <button class="no" id="no">ยังไม่ชัวร์</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </main>
+
+    <section class="overlay" id="overlay">
+      <div class="modal">
+        <div class="face pulse" style="font-size: 56px">🥰</div>
+        <h2>พี่ก็รักน้องมากกกที่สุดในโลก 💞</h2>
+        <p>ขอบคุณที่ตอบว่า "รัก" และยอมเป็นแฟนกันนะะะ 💗</p>
+        <p>ตั้งแต่นี้ไปพี่จะดูแลน้องให้ดีที่สุดเลย ✨</p>
+        <div style="margin-top: 14px">
+          <button
+            class="yes"
+            onclick="document.getElementById('overlay').classList.remove('show')"
+          >
+            ปิด
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const yesBtn = document.getElementById("yes");
+      const noBtn = document.getElementById("no");
+      const msg = document.getElementById("msg");
+      const face = document.getElementById("face");
+      const typeEl = document.getElementById("type");
+      const overlay = document.getElementById("overlay");
+      const song = document.getElementById("song");
+
+      // --- Typewriter romantic lines ---
+      const lines = [
+        "น้องคือเหตุผลที่รอยยิ้มของพี่เพิ่มขึ้นทุกวัน",
+        "อยากเป็นคนที่คอยจับมือ แล้วพาน้องไปด้วยกัน",
+        "ถ้าน้องโอเค… พี่ก็พร้อมจะดูแลหัวใจของน้องนะะะ",
+      ];
+      let i = 0,
+        j = 0;
+      function type() {
+        if (i < lines.length) {
+          if (j <= lines[i].length) {
+            typeEl.textContent = lines[i].slice(0, j++);
+            setTimeout(type, 70); // ทำให้พิมพ์ช้าลง
+          } else {
+            i++;
+            j = 0;
+            setTimeout(type, 1000);
+          }
+        }
+      }
+      type();
+
+      // --- NO button ---
+      function randomIn(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+      noBtn.addEventListener("mousemove", (e) => {
+        if (Math.random() < 0.2) {
+          const x = randomIn(-180, 180),
+            y = randomIn(-120, 120);
+          noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+      });
+      noBtn.addEventListener("click", () => {
+        document.getElementById("card").classList.add("shake");
+        face.textContent = "🥺";
+        msg.style.display = "block";
+        msg.textContent = "โอ๋ ๆ พี่ตกใจนิดหน่อย แต่ยังรอคำตอบของน้องอยู่นะ";
+        setTimeout(
+          () => document.getElementById("card").classList.remove("shake"),
+          500
+        );
+      });
+
+      // --- YES button ---
+      yesBtn.addEventListener("click", () => {
+        face.textContent = "😊";
+        msg.style.display = "block";
+        msg.textContent = "พี่เขินมากเลย ขอบคุณที่รับหัวใจของพี่นะ 💗";
+        celebrate();
+        overlay.classList.add("show");
+        try {
+          song && song.play && song.play();
+        } catch (e) {}
+      });
+
+      function celebrate() {
+        const total = 60;
+        for (let k = 0; k < total; k++) {
+          setTimeout(() => {
+            createFaller("heart");
+            if (k % 2 === 0) createFaller("petal");
+            if (k % 3 === 0) createSpark();
+          }, k * 40);
+        }
+        popHeart();
+      }
+
+      function createFaller(kind = "heart") {
+        const el = document.createElement("div");
+        el.className = `fall ${kind}`;
+        if (kind === "heart")
+          el.textContent = Math.random() < 0.5 ? "❤️" : "💖";
+        if (kind === "petal")
+          el.style.borderRadius =
+            Math.random() < 0.5 ? "12px 12px 2px 12px" : "12px 2px 12px 12px";
+        const startX = Math.random() * window.innerWidth;
+        const drift = Math.random() * 160 - 80 + "px";
+        const rot = Math.random() * 360 - 180 + "deg";
+        const dur = randomIn(3, 6);
+        el.style.left = startX + "px";
+        el.style.animation = `drop ${dur}s linear forwards`;
+        el.style.setProperty("--x", drift);
+        el.style.setProperty("--r", rot);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), dur * 1000 + 200);
+      }
+
+      function createSpark() {
+        const s = document.createElement("div");
+        s.className = "spark";
+        s.style.left = Math.random() * window.innerWidth + "px";
+        const dur = randomIn(2, 4);
+        s.style.animation = `drop ${dur}s linear forwards`;
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), dur * 1000 + 200);
+      }
+
+      function popHeart() {
+        const h = document.createElement("div");
+        h.style.position = "fixed";
+        h.style.left = "50%";
+        h.style.top = "50%";
+        h.style.transform = "translate(-50%,-50%)";
+        h.style.fontSize = "20px";
+        h.style.opacity = "0";
+        h.textContent = "💗";
+        h.style.transition =
+          "transform .9s ease, opacity .9s ease, font-size .9s ease";
+        document.body.appendChild(h);
+        requestAnimationFrame(() => {
+          h.style.opacity = "1";
+          h.style.fontSize = "140px";
+          h.style.transform = "translate(-50%,-50%) scale(1.1)";
+        });
+        setTimeout(() => {
+          h.style.opacity = "0";
+          h.style.transform = "translate(-50%,-50%) scale(0.7)";
+        }, 900);
+        setTimeout(() => h.remove(), 1600);
+      }
+
+      document.addEventListener(
+        "click",
+        () => {
+          if (song && song.played && song.paused) {
+            try {
+              song.play();
+            } catch (e) {}
+          }
+        },
+        { once: true }
+      );
+    </script>
+  </body>
+</html>
